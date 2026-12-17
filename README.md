@@ -7,7 +7,7 @@ Primary download host:
 https://downloads.fennok.com/fensight-installer/
 
 Current recommended setup:
-https://downloads.fennok.com/fensight-installer/FenSight-1.14.0-win-x64-setup.exe
+https://downloads.fennok.com/fensight-installer/FenSight-1.15.0-win-x64-setup.exe
 
 GitHub Releases mirror:
 https://github.com/fennok/FenSight-Installer/releases
@@ -34,7 +34,7 @@ Each build now emits `.sha256` files alongside `.msi`, `.exe`, and `.zip`.
 
 Manual check example:
 
-`Get-FileHash "C:\path\to\FenSight-1.14.0-win-x64-setup.exe" -Algorithm SHA256`
+`Get-FileHash "C:\path\to\FenSight-1.15.0-win-x64-setup.exe" -Algorithm SHA256`
 
 ## Uninstall
 Open Windows Settings → Apps → Installed apps → FenSight → Uninstall.
@@ -64,6 +64,7 @@ and unknown files in a custom cache parent are never deleted.
   - `ShellExtensionRegistry` component for `.fns` Explorer thumbnail and Preview Pane handlers
 - The `.fns` shell handler COM keys must keep the RegAsm-style full assembly name and `InprocServer32\1.0.0.0` subkeys; simplified `mscoree.dll` CLSID entries do not activate reliably.
 - The MSI owns the `ShellExtensionRegistry` HKLM entries and removes them on uninstall; local HKCU debug registrations belong in the source repo's dev script, not in shipped installer state.
+- `BrowserNativeHostRegistry` writes the per-user `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.fennok.fensight` value pointing at the harvested `com.fennok.fensight.json`, which lists only verified extension IDs in `allowed_origins`. Add a store ID (source repo `extension/host/` and Core `BrowserHostManifest.ExtensionIds`) only after the listing exists.
 - `FenSight.Bundle.wxs` must keep `WixInternalUIBootstrapperApplication` (no external `LicenseUrl`).
 - `build-installer.ps1` validates these requirements and fails the build if they drift.
 

@@ -11,3 +11,6 @@ artifacts/installer/*
 !artifacts/installer/FenSight-*-*.msi.sha256
 !artifacts/installer/FenSight-*-*-setup.exe.sha256
 !artifacts/installer/FenSight-*-*-installer.zip.sha256
+
+# Scratch extractions from verifying a release MSI (msiexec /a output).
+artifacts/verify-*/

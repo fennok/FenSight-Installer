@@ -42,6 +42,7 @@
       <ComponentRef Id="AppShortcuts" />
       <ComponentRef Id="DesktopShortcut" />
       <ComponentRef Id="ShellExtensionRegistry" />
+      <ComponentRef Id="BrowserNativeHostRegistry" />
     </Feature>
 
     <Component Id="AppShortcuts" Directory="ProgramMenuDir" Guid="{39E2E78C-4D1C-4D52-A12F-9B503B8A8742}">
@@ -63,6 +64,13 @@
         Icon="FenSightIcon"
         WorkingDirectory="INSTALLFOLDER" />
       <RegistryValue Root="HKCU" Key="Software\FenSight\FenSight" Name="desktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Web snipper native messaging host. Chrome, Edge and Opera all read this per-user Chrome key; the manifest
+         (com.fennok.fensight.json, harvested from the publish folder) points at FenSight.NativeHost.exe beside it.
+         Removed on uninstall for the installing user; Settings > Integrations can repair other users. -->
+    <Component Id="BrowserNativeHostRegistry" Directory="INSTALLFOLDER" Guid="{2C16B1FA-73B8-4EBC-93B6-888F6AB75C0D}">
+      <RegistryValue Root="HKCU" Key="Software\Google\Chrome\NativeMessagingHosts\com.fennok.fensight" Type="string" Value="[INSTALLFOLDER]com.fennok.fensight.json" KeyPath="yes" />
     </Component>
 
     <Component Id="ShellExtensionRegistry" Directory="INSTALLFOLDER" Guid="{5C71D58E-461A-4A7D-A77E-69E579F16B8B}">
